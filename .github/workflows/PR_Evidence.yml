@@ -62,6 +62,10 @@ jobs:
         import sys
 
         pull_request = json.load(open("pull_request.json"))
+        # A rerun after the merge sees the PR closed, like the "if:" above does for new events
+        if pull_request["state"] != "open":
+            print("The pull request is closed, so there is nothing to check.")
+            sys.exit(0)
         labels = {label["name"] for label in pull_request["labels"]}
         body = re.sub(r"<!--.*?-->", "", pull_request["body"] or "", flags=re.S)
         files = open("changed_files.txt").read().split()
